@@ -38,14 +38,13 @@ fi
 
 # cjshopt
 cjshopt multiline-max-lines 30
-cjshopt menu-max-lines 30
+cjshopt completion-auto-menu on
 cjshopt multiline-bottom-lines 2
 cjshopt current-line-number-highlight on
 # cjshopt line-numbers-replace-prompt on
 cjshopt line-numbers-continuation on
 cjshopt set-history-max 100000
 cjshopt set-completion-max 50000
-cjshopt completion-menu-expanded on
 cjshopt history-search-case off
 cjshopt mouse-clicking smart
 cjshopt mouse-clicking-status-line off
@@ -120,11 +119,11 @@ fi
 alias vim="nvim"
 alias vi="nvim"
 
-function _drift_idle() {
-	command -v drift >/dev/null 2>&1 && drift
-}
-cjshopt idle-timeout "${DRIFT_TIMEOUT:-180}"
-hook add idle _drift_idle
+# function _drift_idle() {
+	# command -v drift >/dev/null 2>&1 && drift
+# }
+# cjshopt idle-timeout "${DRIFT_TIMEOUT:-180}"
+# hook add idle _drift_idle
 
 # zoxide
 if [ -r "$CJSH_CONFIG_DIR/zoxide_cjsh_init.cjsh" ]; then
