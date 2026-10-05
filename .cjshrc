@@ -1,4 +1,4 @@
-set -o globstar
+shopt -s globstar
 
 CJSH_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/cjsh"
 
@@ -38,6 +38,8 @@ fi
 
 # cjshopt
 cjshopt multiline-max-lines 30
+cjshopt completion-menu-max-lines 10
+cjshopt history-menu-max-lines  10
 cjshopt completion-auto-menu on
 cjshopt multiline-bottom-lines 2
 cjshopt current-line-number-highlight on
@@ -52,6 +54,7 @@ cjshopt menu-highlighting reverse
 cjshopt right-prompt-follow-cursor on
 cjshopt history-directory on
 cjshopt history-directory-subdirs on
+cjshopt history-directory-parents on
 if command -v claude >/dev/null 2>&1; then
 	cjshopt agent-mode set \
 		--trigger-prefix 'ai: ' \
