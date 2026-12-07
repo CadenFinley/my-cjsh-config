@@ -66,6 +66,7 @@ if command -c claude-code >/dev/null 2>&1; then
 		--command 'claude-code --effort low --print'
 fi
 # keybinds
+cjshopt keybind ext set alt+o 'cjsh-widget open-browser'
 cjshopt keybind ext set 'alt-b' --title 'Up One Directory' 'cjsh-widget set-buffer "cd .."; cjsh-widget accept'
 cjshopt keybind ext set 'alt-l' --title 'Previous Directory' 'cjsh-widget set-buffer "cd -"; cjsh-widget accept'
 cjshopt keybind ext set 'alt-!' --title 'Run Previous Command' 'cjsh-widget set-buffer "!!"; cjsh-widget accept'
