@@ -32,11 +32,12 @@ fi
 	# return "$last_status"
 # }
 #
-# RPS1="\@"
+# RPS1="\D{%I:%M:%S %p}"
 # PS1="cjsh> "
 # hook add precmd cjsh_prompt_status_precmd
 
 # cjshopt
+cjshopt inline-help off
 cjshopt multiline-max-lines 30
 cjshopt completion-menu-max-lines 10
 cjshopt history-menu-max-lines  10
@@ -55,16 +56,12 @@ cjshopt right-prompt-follow-cursor on
 cjshopt history-directory on
 cjshopt history-directory-subdirs on
 cjshopt history-directory-parents on
-if command -v claude >/dev/null 2>&1; then
+cjshopt status-line-under-menu on
+cjshopt prompt-refresh 1
+	# Free OpenCode model. Already signed in.
 	cjshopt agent-mode set \
-		--trigger-prefix 'ai: ' \
-		--command 'claude --effort medium --print'
-fi
-if command -c claude-code >/dev/null 2>&1; then
-	cjshopt agent-mode set \
-		--trigger-prefix 'ai: ' \
-		--command 'claude-code --effort low --print'
-fi
+		--trigger-prefix 'free: ' \
+		--command 'opencode run -m opencode/deepseek-v4.1-flash-free'
 # keybinds
 cjshopt keybind ext set alt+o 'cjsh-widget open-browser'
 cjshopt keybind ext set 'alt-b' --title 'Up One Directory' 'cjsh-widget set-buffer "cd .."; cjsh-widget accept'
@@ -110,16 +107,8 @@ abbr cjrelease="  gh workflow run release.yml \
     -f publish=true"
 
 # aliases
-if command ls --color=auto -d . >/dev/null 2>&1; then
 	alias ll="ls -lhaSF --color=auto"
 	alias ls="ls -F --color=auto"
-elif command ls -G -d . >/dev/null 2>&1; then
-	alias ll="ls -lhaSFG"
-	alias ls="ls -FG"
-else
-	alias ll="ls -lhaSF"
-	alias ls="ls -F"
-fi
 alias vim="nvim"
 alias vi="nvim"
 
@@ -182,3 +171,18 @@ shlvl_status_line_callback() {
 cjshopt status-line-callback shlvl_status_line_callback
 
 	export PATH="/opt/homebrew/opt/bash/bin:$PATH"
+
+git() {
+  local here
+  here=$(pwd -P)
+  case "$here/" in
+    "/Users/cadenfinley/Documents/GitHub/CJsShell/"*)
+      if [ "${1-}" = clean ]; then
+        printf '%s\n' 'Use git clean-ai -n to preview cleanup.' >&2
+        return 1
+      fi
+      ;;
+  esac
+  command git "$@"
+}
+
